@@ -94,7 +94,10 @@ class RiotMatchClient:
         return response.json()
 
     async def get_puuid_by_riot_id(self, game_name: str, tag_line: str) -> str:
-        path = f"/riot/account/v1/accounts/by-riot-id/{quote(game_name)}/{quote(tag_line)}"
+        path = (
+            f"/riot/account/v1/accounts/by-riot-id/"
+            f"{quote(game_name, safe='')}/{quote(tag_line, safe='')}"
+        )
         data = await self._get_json(path)
         if not isinstance(data, dict) or not data.get("puuid"):
             raise RiotAPIError("Riot Account-v1 response missing puuid.")
@@ -102,18 +105,18 @@ class RiotMatchClient:
 
     async def get_recent_match_ids(self, puuid: str, count: int = 5) -> list[str]:
         safe_count = max(1, min(count, 20))
-        path = f"/lol/match/v5/matches/by-puuid/{quote(puuid)}/ids"
+        path = f"/lol/match/v5/matches/by-puuid/{quote(puuid, safe='')}/ids"
         data = await self._get_json(path, params={"count": safe_count})
         if not isinstance(data, list):
             raise RiotAPIError("Unexpected match IDs response format.")
         return [str(mid) for mid in data]
 
     async def get_match(self, match_id: str) -> MatchData:
-        path = f"/lol/match/v5/matches/{quote(match_id)}"
+        path = f"/lol/match/v5/matches/{quote(match_id, safe='')}"
         data = await self._get_json(path)
         return MatchData.model_validate(data)
 
     async def get_timeline(self, match_id: str) -> TimelineData:
-        path = f"/lol/match/v5/matches/{quote(match_id)}/timeline"
+        path = f"/lol/match/v5/matches/{quote(match_id, safe='')}/timeline"
         data = await self._get_json(path)
         return TimelineData.model_validate(data)

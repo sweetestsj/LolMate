@@ -61,4 +61,5 @@ class MatchReview(BaseModel):
     main_habit_takeaway: str
     moments: list[CoachingMoment]
     is_remake: bool = False
+    is_unsupported_queue: bool = False
     ai_used: bool = False

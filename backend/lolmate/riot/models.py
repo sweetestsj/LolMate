@@ -1,6 +1,6 @@
 """Typed Pydantic models for Riot official Match-v5 and Match-v5 Timeline payloads."""
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class _RiotModel(BaseModel):
@@ -21,6 +21,16 @@ class ParticipantStats(_RiotModel):
     championName: str = "Unknown"
     teamPosition: str = ""
     individualPosition: str = ""
+
+    @field_validator("championName", mode="before")
+    @classmethod
+    def _coerce_champion(cls, value: object) -> str:
+        return str(value) if value else "Unknown"
+
+    @field_validator("teamPosition", "individualPosition", mode="before")
+    @classmethod
+    def _coerce_position(cls, value: object) -> str:
+        return str(value) if value else ""
     kills: int = 0
     deaths: int = 0
     assists: int = 0

@@ -57,3 +57,36 @@ def test_corrupt_event_fields_and_extra_riot_keys_tolerated() -> None:
 
     review = analyze_match(parsed_match, parsed_timeline, puuid=DEMO_PUUID, lang="en")
     assert 5 <= len(review.moments) <= 8
+
+
+def test_aram_and_unsupported_queues_skip_sr_macro_rules() -> None:
+    match, timeline = load_fixture_pair("sample")
+    aram_raw = match.model_dump()
+    aram_raw["info"]["queueId"] = 450  # ARAM
+    aram_match = MatchData.model_validate(aram_raw)
+
+    review_en = analyze_match(aram_match, timeline, puuid=DEMO_PUUID, lang="en")
+    review_ko = analyze_match(aram_match, timeline, puuid=DEMO_PUUID, lang="ko")
+
+    assert review_en.is_unsupported_queue is True
+    assert review_en.moments == []
+    assert "ARAM" in review_en.main_habit_takeaway
+
+    assert review_ko.is_unsupported_queue is True
+    assert review_ko.moments == []
+    assert "칼바람" in review_ko.main_habit_takeaway
+
+
+def test_null_riot_participant_strings_coerced_safely() -> None:
+    match, timeline = load_fixture_pair("sample")
+    raw = match.model_dump()
+    for p in raw["info"]["participants"]:
+        if p["puuid"] == DEMO_PUUID:
+            p["teamPosition"] = None
+            p["individualPosition"] = None
+            p["championName"] = None
+    parsed = MatchData.model_validate(raw)
+    review = analyze_match(parsed, timeline, puuid=DEMO_PUUID, lang="en")
+    assert review.champion == "Unknown"
+    assert review.role == "FLEX"
+    assert 5 <= len(review.moments) <= 8

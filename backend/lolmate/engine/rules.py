@@ -26,9 +26,12 @@ from lolmate.riot.models import (
 )
 
 REMAKE_THRESHOLD_SEC = 300
-MIN_MOMENTS = 5
 MAX_MOMENTS = 8
 DEDUPE_WINDOW_MS = 35_000
+# Official Summoner's Rift queues (Draft, Ranked Solo/Flex, Quickplay/Swiftplay, Clash, Co-op vs AI)
+SUPPORTED_SR_QUEUE_IDS = frozenset(
+    {400, 420, 430, 440, 480, 490, 700, 830, 840, 850, 870, 880, 890}
+)
 
 _SYMBOL_BY_TYPE: dict[MomentType, MomentSymbol] = {
     "hard_blunder": "??",
@@ -194,6 +197,31 @@ def analyze_match(
     minutes = max(1.0, duration_sec / 60.0)
     cs_per_min = round(player.total_cs / minutes, 1)
     kda_str = f"{player.kills}/{player.deaths}/{player.assists}"
+
+    if match.info.queueId not in SUPPORTED_SR_QUEUE_IDS:
+        rank = PerceivedRank(
+            tier="Unranked",
+            division="",
+            score=50,
+            label="언랭크" if lang == "ko" else "Unranked",
+        )
+        return MatchReview(
+            match_id=match.metadata.matchId,
+            champion=player.championName,
+            role=player.role_label,
+            win=player.win,
+            duration_sec=duration_sec,
+            kda=kda_str,
+            cs_per_min=cs_per_min,
+            vision_score=player.visionScore,
+            lang=lang,
+            perceived_rank=rank,
+            main_habit_takeaway=get_habit_takeaway("unsupported_queue", lang),
+            moments=[],
+            is_remake=False,
+            is_unsupported_queue=True,
+            ai_used=False,
+        )
 
     if duration_sec < REMAKE_THRESHOLD_SEC:
         rank = PerceivedRank(

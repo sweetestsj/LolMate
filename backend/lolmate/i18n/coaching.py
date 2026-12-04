@@ -70,7 +70,7 @@ RULE_COPY: dict[str, dict[Language, dict[str, str]]] = {
         "ko": {
             "title": "{unspent_gold}골드 미사용 교전 데스",
             "tip": "{unspent_gold}골드를 들고 싸우다 데스. 라인을 밀고 먼저 귀환해 아이템 격차부터 만드세요.",
-            "recall": "미사용 골드가 {unspent_gold}원 있습니다. 교전 전 최선의 선택은 무엇일까요?",
+            "recall": "미사용 골드가 {unspent_gold}골드 있습니다. 교전 전 최선의 선택은 무엇일까요?",
         },
     },
     "cs_tempo_dip": {
@@ -163,6 +163,10 @@ HABIT_TAKEAWAYS: dict[str, dict[Language, str]] = {
     "remake": {
         "en": "Remake detected (<5 min): no macro blunders recorded.",
         "ko": "다시하기 경기(5분 미만): 분석할 매크로 실수가 없습니다.",
+    },
+    "unsupported_queue": {
+        "en": "Non-Summoner's Rift queue (e.g., ARAM): Summoner's Rift macro coaching skipped.",
+        "ko": "소환사의 협곡 외 모드(예: 칼바람 나락): 협곡 매크로 코칭을 건너뜁니다.",
     },
 }
 
