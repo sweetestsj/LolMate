@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "matchId": "KR_7419001234",
+    "participants": [
+      "p1-top",
+      "p2-jg",
+      "demo-puuid-ahri-mid-001",
+      "p4-adc",
+      "p5-sup",
+      "p6-top",
+      "p7-jg",
+      "p8-mid",
+      "p9-adc",
+      "p10-sup"
+    ]
+  },
+  "info": {
+    "gameDuration": 1740,
+    "gameCreation": 1764800000000,
+    "gameEndTimestamp": 1764801740000,
+    "queueId": 420,
+    "participants": [
+      {"puuid": "p1-top", "participantId": 1, "teamId": 100, "championName": "Aatrox", "teamPosition": "TOP", "kills": 4, "deaths": 5, "assists": 6, "totalMinionsKilled": 185, "neutralMinionsKilled": 12, "goldEarned": 11200, "visionScore": 21, "totalDamageDealtToChampions": 19500, "win": true},
+      {"puuid": "p2-jg", "participantId": 2, "teamId": 100, "championName": "LeeSin", "teamPosition": "JUNGLE", "kills": 6, "deaths": 4, "assists": 11, "totalMinionsKilled": 32, "neutralMinionsKilled": 152, "goldEarned": 11800, "visionScore": 31, "totalDamageDealtToChampions": 16800, "win": true},
+      {"puuid": "demo-puuid-ahri-mid-001", "participantId": 3, "teamId": 100, "championName": "Ahri", "teamPosition": "MIDDLE", "kills": 8, "deaths": 4, "assists": 9, "totalMinionsKilled": 198, "neutralMinionsKilled": 14, "goldEarned": 13150, "visionScore": 28, "totalDamageDealtToChampions": 26400, "win": true},
+      {"puuid": "p4-adc", "participantId": 4, "teamId": 100, "championName": "KaiSa", "teamPosition": "BOTTOM", "kills": 9, "deaths": 3, "assists": 7, "totalMinionsKilled": 225, "neutralMinionsKilled": 10, "goldEarned": 13900, "visionScore": 19, "totalDamageDealtToChampions": 28100, "win": true},
+      {"puuid": "p5-sup", "participantId": 5, "teamId": 100, "championName": "Nautilus", "teamPosition": "UTILITY", "kills": 1, "deaths": 6, "assists": 18, "totalMinionsKilled": 34, "neutralMinionsKilled": 0, "goldEarned": 8200, "visionScore": 64, "totalDamageDealtToChampions": 8900, "win": true},
+      {"puuid": "p6-top", "participantId": 6, "teamId": 200, "championName": "Renekton", "teamPosition": "TOP", "kills": 5, "deaths": 5, "assists": 4, "totalMinionsKilled": 190, "neutralMinionsKilled": 8, "goldEarned": 10900, "visionScore": 18, "totalDamageDealtToChampions": 18400, "win": false},
+      {"puuid": "p7-jg", "participantId": 7, "teamId": 200, "championName": "Viego", "teamPosition": "JUNGLE", "kills": 7, "deaths": 6, "assists": 6, "totalMinionsKilled": 28, "neutralMinionsKilled": 148, "goldEarned": 11400, "visionScore": 26, "totalDamageDealtToChampions": 17200, "win": false},
+      {"puuid": "p8-mid", "participantId": 8, "teamId": 200, "championName": "Orianna", "teamPosition": "MIDDLE", "kills": 4, "deaths": 6, "assists": 7, "totalMinionsKilled": 186, "neutralMinionsKilled": 6, "goldEarned": 10800, "visionScore": 24, "totalDamageDealtToChampions": 21100, "win": false},
+      {"puuid": "p9-adc", "participantId": 9, "teamId": 200, "championName": "Jinx", "teamPosition": "BOTTOM", "kills": 5, "deaths": 5, "assists": 5, "totalMinionsKilled": 212, "neutralMinionsKilled": 8, "goldEarned": 11600, "visionScore": 17, "totalDamageDealtToChampions": 22300, "win": false},
+      {"puuid": "p10-sup", "participantId": 10, "teamId": 200, "championName": "Thresh", "teamPosition": "UTILITY", "kills": 1, "deaths": 6, "assists": 13, "totalMinionsKilled": 29, "neutralMinionsKilled": 0, "goldEarned": 7600, "visionScore": 58, "totalDamageDealtToChampions": 7400, "win": false}
+    ]
+  }
+}

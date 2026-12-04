@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "matchId": "KR_7419001234",
+    "participants": [
+      "p1-top", "p2-jg", "demo-puuid-ahri-mid-001", "p4-adc", "p5-sup",
+      "p6-top", "p7-jg", "p8-mid", "p9-adc", "p10-sup"
+    ]
+  },
+  "info": {
+    "frameInterval": 60000,
+    "frames": [
+      {
+        "timestamp": 240000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 1450, "currentGold": 520, "level": 4, "minionsKilled": 28, "jungleMinionsKilled": 0, "position": {"x": 7300, "y": 7400}},
+          "8": {"participantId": 8, "totalGold": 1390, "currentGold": 480, "level": 4, "minionsKilled": 26, "jungleMinionsKilled": 0, "position": {"x": 7600, "y": 7700}}
+        },
+        "events": []
+      },
+      {
+        "timestamp": 360000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 2380, "currentGold": 410, "level": 6, "minionsKilled": 48, "jungleMinionsKilled": 0, "position": {"x": 7450, "y": 7550}},
+          "8": {"participantId": 8, "totalGold": 2120, "currentGold": 350, "level": 5, "minionsKilled": 42, "jungleMinionsKilled": 0, "position": {"x": 7650, "y": 7750}}
+        },
+        "events": [
+          {"type": "CHAMPION_KILL", "timestamp": 342000, "killerId": 3, "victimId": 8, "assistingParticipantIds": [], "position": {"x": 7550, "y": 7620}, "bounty": 300}
+        ]
+      },
+      {
+        "timestamp": 540000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 3650, "currentGold": 1520, "level": 8, "minionsKilled": 74, "jungleMinionsKilled": 0, "position": {"x": 8650, "y": 8700}},
+          "8": {"participantId": 8, "totalGold": 3320, "currentGold": 450, "level": 8, "minionsKilled": 69, "jungleMinionsKilled": 0, "position": {"x": 8800, "y": 8900}}
+        },
+        "events": [
+          {"type": "CHAMPION_KILL", "timestamp": 528000, "killerId": 7, "victimId": 3, "assistingParticipantIds": [8], "position": {"x": 8720, "y": 8810}, "bounty": 300}
+        ]
+      },
+      {
+        "timestamp": 660000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 4150, "currentGold": 620, "level": 9, "minionsKilled": 78, "jungleMinionsKilled": 0, "position": {"x": 7200, "y": 7100}},
+          "8": {"participantId": 8, "totalGold": 4280, "currentGold": 510, "level": 9, "minionsKilled": 84, "jungleMinionsKilled": 0, "position": {"x": 7700, "y": 7750}}
+        },
+        "events": []
+      },
+      {
+        "timestamp": 840000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 5620, "currentGold": 940, "level": 11, "minionsKilled": 106, "jungleMinionsKilled": 4, "position": {"x": 9650, "y": 4650}},
+          "8": {"participantId": 8, "totalGold": 5410, "currentGold": 710, "level": 10, "minionsKilled": 102, "jungleMinionsKilled": 0, "position": {"x": 9900, "y": 4800}}
+        },
+        "events": [
+          {"type": "CHAMPION_KILL", "timestamp": 815000, "killerId": 7, "victimId": 3, "assistingParticipantIds": [9, 10], "position": {"x": 9680, "y": 4620}, "bounty": 300},
+          {"type": "ELITE_MONSTER_KILL", "timestamp": 841000, "killerId": 7, "monsterType": "DRAGON", "monsterSubType": "INFERNAL_DRAGON", "position": {"x": 9866, "y": 4414}}
+        ]
+      },
+      {
+        "timestamp": 1080000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 7840, "currentGold": 1840, "level": 13, "minionsKilled": 138, "jungleMinionsKilled": 6, "position": {"x": 10400, "y": 9800}},
+          "8": {"participantId": 8, "totalGold": 7210, "currentGold": 620, "level": 12, "minionsKilled": 131, "jungleMinionsKilled": 2, "position": {"x": 9900, "y": 9200}}
+        },
+        "events": [
+          {"type": "WARD_KILL", "timestamp": 1055000, "killerId": 3, "wardType": "CONTROL_WARD", "position": {"x": 9200, "y": 5400}}
+        ]
+      },
+      {
+        "timestamp": 1260000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 9420, "currentGold": 750, "level": 14, "minionsKilled": 162, "jungleMinionsKilled": 10, "position": {"x": 11800, "y": 11200}},
+          "8": {"participantId": 8, "totalGold": 8500, "currentGold": 840, "level": 13, "minionsKilled": 154, "jungleMinionsKilled": 4, "position": {"x": 11400, "y": 10900}}
+        },
+        "events": [
+          {"type": "CHAMPION_KILL", "timestamp": 1245000, "killerId": 6, "victimId": 3, "assistingParticipantIds": [7], "position": {"x": 11850, "y": 11240}, "bounty": 300}
+        ]
+      },
+      {
+        "timestamp": 1500000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 11640, "currentGold": 890, "level": 16, "minionsKilled": 184, "jungleMinionsKilled": 12, "position": {"x": 4950, "y": 10400}},
+          "8": {"participantId": 8, "totalGold": 9750, "currentGold": 600, "level": 15, "minionsKilled": 172, "jungleMinionsKilled": 6, "position": {"x": 5400, "y": 10100}}
+        },
+        "events": [
+          {"type": "CHAMPION_KILL", "timestamp": 1482000, "killerId": 3, "victimId": 9, "assistingParticipantIds": [2, 5], "position": {"x": 5120, "y": 10310}, "bounty": 450},
+          {"type": "ELITE_MONSTER_KILL", "timestamp": 1510000, "killerId": 2, "assistingParticipantIds": [3, 4], "monsterType": "BARON_NASHOR", "position": {"x": 4950, "y": 10400}}
+        ]
+      }
+    ]
+  }
+}

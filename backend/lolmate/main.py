@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from lolmate import __version__
+from lolmate.api.review import router as review_router
 from lolmate.config import Language, settings
 from lolmate.i18n import get_text
 
@@ -33,6 +34,8 @@ def create_app() -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["*"],
     )
+
+    app.include_router(review_router)
 
     @app.get("/api/health", response_model=HealthResponse)
     def health(lang: Annotated[Language, Query()] = settings.default_lang) -> HealthResponse:

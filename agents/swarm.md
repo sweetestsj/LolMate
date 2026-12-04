@@ -12,7 +12,7 @@ LoLMate uses a structured multi-agent workflow modeled after `sweetestsj/chessma
    - `reviewer` posts `Reviewer: APPROVE` or `Reviewer: CHANGES` and sets `reviewer:approved` or `reviewer:changes` (removing the opposite label).
    - `qa` posts `QA: APPROVE` or `QA: CHANGES` and sets `qa:approved` or `qa:changes` (removing the opposite label).
    - `dev` iterates on any requested changes until **both** `reviewer:approved` and `qa:approved` are set AND GitHub Actions CI is green.
-4. **Human-in-the-loop merge by default:** Never merge PRs without explicit human approval (unless the human temporarily authorizes a `merger` agent for a specific milestone).
+4. **Human-on-the-loop / Merger Gate:** Never merge PRs without explicit human approval *unless* the human has authorized the `merger` agent for the milestone. Even when authorized, `merger` may merge ONLY after `reviewer:approved`, `qa:approved`, and green GitHub Actions CI.
 5. **Fast, deterministic CI:** Tests run in seconds against mocked Riot Match-v5/Timeline JSON fixtures and synthetic 720p frame fixtures—zero live API keys or live LoL client required.
 6. **Honest verification reporting:** Clearly separate what was verified in automated tests/CI vs. what remains unverified on a real macOS/Windows machine with the live League client.
 
@@ -22,3 +22,4 @@ LoLMate uses a structured multi-agent workflow modeled after `sweetestsj/chessma
 - [dev.md](./dev.md) — Implementation, unit tests, Draft PR creation, addressing review/QA feedback.
 - [qa.md](./qa.md) — Adversarial tests, fallback/i18n/word-count guards, `qa:approved|changes`.
 - [reviewer.md](./reviewer.md) — Code quality, Riot-safety audit, conciseness, `reviewer:approved|changes`.
+- [merger.md](./merger.md) — Authorized gatekeeper that squash-merges PRs only when Reviewer, QA, and CI are all green.
