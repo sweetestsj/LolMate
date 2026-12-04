@@ -7,6 +7,7 @@ Riot-Policy Safety Guarantee:
 - NEVER reads process memory or injects into the League client.
 """
 
+import math
 from dataclasses import dataclass
 from typing import Literal
 
@@ -56,6 +57,8 @@ class GameLifecycleDetector:
             if not isinstance(payload, dict) or "gameTime" not in payload:
                 return None
             game_time = float(payload["gameTime"])
+            if not math.isfinite(game_time):
+                return None
             return max(0.0, game_time)
         except (httpx.HTTPError, ValueError, TypeError):
             return None
