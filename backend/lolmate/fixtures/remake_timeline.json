@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "matchId": "KR_7419009999",
+    "participants": ["demo-puuid-ahri-mid-001", "p8-mid"]
+  },
+  "info": {
+    "frameInterval": 60000,
+    "frames": [
+      {
+        "timestamp": 180000,
+        "participantFrames": {
+          "3": {"participantId": 3, "totalGold": 1100, "currentGold": 600, "level": 3, "minionsKilled": 18, "jungleMinionsKilled": 0, "position": {"x": 7400, "y": 7400}}
+        },
+        "events": []
+      }
+    ]
+  }
+}
