@@ -1,59 +1,181 @@
-import { useState } from "react";
-import { Language, TRANSLATIONS } from "./i18n/translations";
+import { useCallback, useEffect, useState } from "react";
+import { fetchDemoReview } from "./api/client";
+import { Language, MatchReview, MinimapSide } from "./api/types";
+import { CoachingCard } from "./components/CoachingCard";
+import { FrameWithMinimap } from "./components/FrameWithMinimap";
+import { MomentTimeline } from "./components/MomentTimeline";
+import { RankHeader } from "./components/RankHeader";
+import { SettingsDrawer } from "./components/SettingsDrawer";
+import { TRANSLATIONS } from "./i18n/translations";
+
+function readStoredLang(): Language {
+  try {
+    const saved = window.localStorage.getItem("lolmate_lang");
+    return saved === "ko" ? "ko" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function readStoredMinimapSide(): MinimapSide {
+  try {
+    const saved = window.localStorage.getItem("lolmate_minimap_side");
+    return saved === "left" ? "left" : "right";
+  } catch {
+    return "right";
+  }
+}
 
 export function App() {
-  const [lang, setLang] = useState<Language>("en");
+  const [lang, setLang] = useState<Language>(readStoredLang);
+  const [minimapSide, setMinimapSide] = useState<MinimapSide>(readStoredMinimapSide);
+  const [activeRecallEnabled, setActiveRecallEnabled] = useState<boolean>(false);
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [aiEnabled, setAiEnabled] = useState<boolean>(true);
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
+
+  const [review, setReview] = useState<MatchReview | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
   const t = TRANSLATIONS[lang];
 
+  const loadReview = useCallback(async (targetLang: Language, side: MinimapSide) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await fetchDemoReview(targetLang, side);
+      setReview(data);
+      setSelectedIndex((prev) =>
+        data.moments.length > 0 ? Math.min(prev, data.moments.length - 1) : 0
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadReview(lang, minimapSide);
+  }, [lang, minimapSide, loadReview]);
+
+  const handleChangeLang = (nextLang: Language) => {
+    setLang(nextLang);
+    try {
+      window.localStorage.setItem("lolmate_lang", nextLang);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  };
+
+  const handleChangeMinimapSide = (nextSide: MinimapSide) => {
+    setMinimapSide(nextSide);
+    try {
+      window.localStorage.setItem("lolmate_minimap_side", nextSide);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const currentMoment =
+    review && review.moments.length > 0 ? review.moments[selectedIndex] ?? review.moments[0] : null;
+
+  const handleToggleReveal = () => {
+    if (!currentMoment) return;
+    setRevealedIds((prev) => ({ ...prev, [currentMoment.id]: !prev[currentMoment.id] }));
+  };
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center gap-6 px-6 py-12">
-      <header className="flex items-center justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-            {t.riotSafeBadge}
+    <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6">
+      {review ? (
+        <RankHeader
+          review={review}
+          lang={lang}
+          t={t}
+          onChangeLang={handleChangeLang}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
+      ) : (
+        <header className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <div>
+            <h1 className="text-xl font-bold text-white">{t.title}</h1>
+            <p className="text-xs text-slate-400">{t.subtitle}</p>
+          </div>
+          <div className="inline-flex rounded-lg border border-slate-700 bg-slate-950 p-0.5">
+            <button
+              type="button"
+              onClick={() => handleChangeLang("en")}
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                lang === "en" ? "bg-sky-500 text-slate-950" : "text-slate-300"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => handleChangeLang("ko")}
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                lang === "ko" ? "bg-sky-500 text-slate-950" : "text-slate-300"
+              }`}
+            >
+              한국어
+            </button>
+          </div>
+        </header>
+      )}
+
+      {loading ? (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center text-sm text-slate-300">
+          {t.loading}
+        </div>
+      ) : error ? (
+        <div className="flex items-center justify-between rounded-2xl border border-rose-500/40 bg-rose-500/10 p-5 text-sm text-rose-200">
+          <span>
+            {t.errorPrefix} {error}
           </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">{t.title}</h1>
-          <p className="mt-1 text-sm text-slate-300">{t.subtitle}</p>
-        </div>
-
-        <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-1" role="group" aria-label="Language selector">
           <button
             type="button"
-            onClick={() => setLang("en")}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              lang === "en" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white"
-            }`}
+            onClick={() => void loadReview(lang, minimapSide)}
+            className="rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-400"
           >
-            EN
-          </button>
-          <button
-            type="button"
-            onClick={() => setLang("ko")}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              lang === "ko" ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:text-white"
-            }`}
-          >
-            한국어
+            {t.retry}
           </button>
         </div>
-      </header>
+      ) : review && currentMoment ? (
+        <>
+          <MomentTimeline
+            moments={review.moments}
+            selectedIndex={selectedIndex}
+            t={t}
+            onSelect={setSelectedIndex}
+          />
+          <CoachingCard
+            moment={currentMoment}
+            activeRecallEnabled={activeRecallEnabled}
+            revealed={Boolean(revealedIds[currentMoment.id])}
+            t={t}
+            onToggleActiveRecall={() => setActiveRecallEnabled((v) => !v)}
+            onToggleReveal={handleToggleReveal}
+          />
+          <FrameWithMinimap moment={currentMoment} t={t} />
+        </>
+      ) : (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-400">
+          {t.noMoments}
+        </div>
+      )}
 
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4">
-          <div className="text-lg font-bold text-rose-400">??</div>
-          <div className="mt-1 text-sm font-medium text-rose-100">{t.hardBlunder}</div>
-        </div>
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-          <div className="text-lg font-bold text-amber-400">?</div>
-          <div className="mt-1 text-sm font-medium text-amber-100">{t.softBlunder}</div>
-        </div>
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <div className="text-lg font-bold text-emerald-400">✓</div>
-          <div className="mt-1 text-sm font-medium text-emerald-100">{t.bestPlay}</div>
-        </div>
-      </section>
-
-      <p className="text-xs text-slate-400">{t.milestoneNotice}</p>
+      <SettingsDrawer
+        open={settingsOpen}
+        minimapSide={minimapSide}
+        aiEnabled={aiEnabled}
+        t={t}
+        onChangeMinimapSide={handleChangeMinimapSide}
+        onToggleAi={() => setAiEnabled((v) => !v)}
+        onClose={() => setSettingsOpen(false)}
+      />
     </main>
   );
 }
