@@ -1,0 +1,51 @@
+# Canonical GitHub labels for sweetestsj/LolMate
+- name: reviewer:approved
+  color: "0E8A16"
+  description: Reviewer approved this PR
+- name: reviewer:changes
+  color: "D93F0B"
+  description: Reviewer requested changes
+- name: qa:approved
+  color: "0E8A16"
+  description: QA approved this PR
+- name: qa:changes
+  color: "D93F0B"
+  description: QA requested changes
+
+- name: milestone:M0
+  color: "1D76DB"
+  description: "M0: Foundation, Swarm Config & CI Skeleton"
+- name: milestone:M1
+  color: "1D76DB"
+  description: "M1: Deterministic Macro Engine & Riot Match/Timeline Pipeline"
+- name: milestone:M2
+  color: "1D76DB"
+  description: "M2: 1 FPS Ring Buffer, Frame Alignment & Gemini Flash Lite Coach"
+- name: milestone:M3
+  color: "1D76DB"
+  description: "M3: 2-Minute Between-Queue Review Web UI"
+- name: milestone:M4
+  color: "1D76DB"
+  description: "M4: Local Companion Polish, Game-End Auto-Trigger & Packaging"
+
+- name: area:backend
+  color: "5319E7"
+  description: Python FastAPI backend & companion
+- name: area:frontend
+  color: "006B75"
+  description: React + TypeScript + Vite review UI
+- name: area:engine
+  color: "FBCA04"
+  description: Deterministic macro rule engine
+- name: area:ai
+  color: "C5DEF5"
+  description: Optional Gemini Flash Lite coaching & fallback
+- name: area:i18n
+  color: "BFD4F2"
+  description: English & Korean (한국어) localization
+- name: area:infra
+  color: "D4C5F9"
+  description: CI, agent swarm configs, docs & repo tooling
+- name: riot-safety
+  color: "B60205"
+  description: Riot policy safety boundary verification
