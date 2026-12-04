@@ -1,15 +1,19 @@
 """FastAPI entrypoint for the LoLMate local companion."""
 
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from lolmate import __version__
 from lolmate.api.review import router as review_router
 from lolmate.config import Language, settings
 from lolmate.i18n import get_text
+
+FRONTEND_DIST_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
 
 class HealthResponse(BaseModel):
@@ -47,6 +51,9 @@ def create_app() -> FastAPI:
             riot_policy_mode="post_game_only",
             ai_model=settings.gemini_model,
         )
+
+    if FRONTEND_DIST_DIR.is_dir():
+        app.mount("/", StaticFiles(directory=FRONTEND_DIST_DIR, html=True), name="frontend")
 
     return app
 
