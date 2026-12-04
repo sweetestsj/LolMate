@@ -1,6 +1,7 @@
 """Official Riot Match-v5 & Timeline API client and typed schemas (post-game only)."""
 
 from lolmate.riot.client import RiotAPIError, RiotMatchClient, normalize_region
+from lolmate.riot.live_lifecycle import GameLifecycleDetector, GameLifecycleEvent
 from lolmate.riot.models import (
     MatchData,
     MatchInfo,
@@ -15,6 +16,8 @@ from lolmate.riot.models import (
 )
 
 __all__ = [
+    "GameLifecycleDetector",
+    "GameLifecycleEvent",
     "MatchData",
     "MatchInfo",
     "MatchMetadata",

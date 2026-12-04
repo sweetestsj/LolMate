@@ -9,6 +9,7 @@ A 100% Riot-policy-safe, zero-bloat **Post-Game / Replay Point Coaching** compan
 - **Bilingual from Day 1:** Full English (`EN`) and Korean (`한국어`) support across UI, deterministic rules, and AI prompts.
 
 ## Documentation
+- [macOS & Windows Quick Start / Test Guide](docs/MACOS_WINDOWS_GUIDE.md)
 - [Architecture](docs/architecture.md)
 - [Testing Strategy](docs/TESTING.md)
 - [Agent Swarm Protocol](agents/swarm.md)
