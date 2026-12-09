@@ -30,6 +30,9 @@ lolmate = "lolmate.cli:main"
 where = ["."]
 include = ["lolmate*"]
 
+[tool.setuptools.package-data]
+"lolmate.fixtures" = ["*.json"]
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100

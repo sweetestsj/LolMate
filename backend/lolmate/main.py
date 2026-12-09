@@ -16,6 +16,24 @@ from lolmate.i18n import get_text
 FRONTEND_DIST_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
 
+def _resolve_frontend_dist_dir() -> Path | None:
+    """Locate built frontend/dist in explicit config, repo root, or container /app."""
+    candidates: list[Path] = []
+    if settings.frontend_dist_dir:
+        candidates.append(Path(settings.frontend_dist_dir))
+    candidates.extend(
+        [
+            FRONTEND_DIST_DIR,
+            Path.cwd() / "frontend" / "dist",
+            Path("/app/frontend/dist"),
+        ]
+    )
+    for path in candidates:
+        if path.is_dir():
+            return path
+    return None
+
+
 class HealthResponse(BaseModel):
     status: str
     version: str
@@ -52,8 +70,9 @@ def create_app() -> FastAPI:
             ai_model=settings.gemini_model,
         )
 
-    if FRONTEND_DIST_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=FRONTEND_DIST_DIR, html=True), name="frontend")
+    dist_dir = _resolve_frontend_dist_dir()
+    if dist_dir is not None:
+        app.mount("/", StaticFiles(directory=dist_dir, html=True), name="frontend")
 
     return app
 

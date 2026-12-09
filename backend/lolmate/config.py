@@ -25,6 +25,7 @@ class Settings(BaseSettings):
 
     ring_buffer_fps: int = 1
     ring_buffer_max_minutes: int = 60
+    frontend_dist_dir: str = ""
 
 
 settings = Settings()

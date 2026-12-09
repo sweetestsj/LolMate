@@ -1,14 +1,22 @@
 # Running & Testing LoLMate on macOS (Mac mini) & Windows
 
-## Quick Start on macOS (`~/projects/LolMate`)
+## Fastest Start: `docker compose up` (Zero Python/Node Setup)
 ```bash
 mkdir -p ~/projects && cd ~/projects
 git clone https://github.com/sweetestsj/LolMate.git
 cd LolMate
-chmod +x scripts/run_mac.sh
+docker compose up
+```
+Then open **`http://localhost:8765`** in your browser (Demo Mode works immediately with zero `.env` or API keys; stop with `Ctrl+C` or `docker compose down`).
+
+> **Host-native note:** Because Docker containers cannot access your macOS/Windows display server or League's localhost `127.0.0.1:2999` endpoint, use the native launcher below when testing live 1 FPS screen capture (`mss`) or automatic game-end detection.
+
+## Native Start on macOS (`~/projects/LolMate`)
+```bash
+cd ~/projects/LolMate
 ./scripts/run_mac.sh
 ```
-This installs the lightweight Python backend, builds the static React UI, starts the companion at **`http://127.0.0.1:8765`**, and opens your browser automatically in **Demo Mode** (no Riot or Gemini API key required).
+This installs the lightweight Python backend, builds the static React UI, starts the companion at **`http://127.0.0.1:8765`**, and opens your browser automatically in **Demo Mode**.
 
 ### Optional: Live Riot & Gemini Keys
 ```bash
