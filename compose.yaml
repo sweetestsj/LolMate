@@ -1,0 +1,15 @@
+services:
+  lolmate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lolmate:local
+    ports:
+      - "${LOLMATE_PORT:-8765}:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LOLMATE_HOST: "0.0.0.0"
+      LOLMATE_PORT: "8765"
+    restart: unless-stopped
